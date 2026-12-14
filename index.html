@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cdb8f5">
+<title>Happy Birthday, my love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Background music: the browser tries these files in order. Best: convert your song to MP3 and name it TJP.mp3
+     (works on every phone). If none can play, a built-in birthday tune plays instead. -->
+<audio id="bgm" loop preload="auto">
+  <source src="TJP.mp3" type="audio/mpeg">
+  <source src="TJP.m4a" type="audio/mp4">
+  <source src="TJP.AAC" type="audio/aac">
+  <source src="TJP.aac" type="audio/aac">
+</audio>
+
+<main class="stage" id="stage">
+  <button id="sound" class="btn sound" aria-label="Toggle music">♪ ON</button>
+
+  <!-- 1 · COVER -->
+  <section class="screen hero active" id="cover">
+    <div class="balloons">HAPPY<br>BIRTHDAY</div>
+    <div class="phone photo"><img src="s1.jpeg" alt="" onerror="imgFix(this)"></div>
+    <span class="sticker" style="left:8%;top:14%">💌</span>
+    <span class="sticker" style="right:10%;bottom:20%">🎀</span>
+    <button class="btn" id="start" data-next>TAP TO START ♪</button>
+  </section>
+
+  <!-- 2–5 · QUIZ -->
+  <section class="screen gingham" id="q1">
+    <p class="q">ISSE BAAR FATAKE NI FODNE DIYA PAR ARE YOU EXPECTING SOMETHING LIKE THIS, BABE?</p>
+    <div class="row"><button class="btn" data-next>YES!</button><button class="btn" data-next>NOT REALLY</button></div>
+  </section>
+  <section class="screen gingham" id="q2">
+    <p class="q">SO RIGHT NOW, I’M GOOD AT SURPRISES?</p>
+    <div class="row"><button class="btn" data-next>DEFINITELY</button><button class="btn" data-next>YES</button></div>
+  </section>
+  <section class="screen gingham" id="q3">
+    <p class="q">HOW MANY PERCENT?</p>
+    <div class="row"><button class="btn" data-next>100%</button><button class="btn" data-next>50%</button></div>
+  </section>
+  <section class="screen gingham" id="q4">
+    <p class="q">OKAY, LET’S START!</p>
+    <button class="btn big" data-next>OPEN</button>
+  </section>
+
+  <!-- 6 · COUNTDOWN -->
+  <section class="screen night" id="countdown">
+    <p class="title-tag">GET READY…</p>
+    <div class="cd" id="cd">3</div>
+    <div class="stars" aria-hidden="true"><span style="left:12%;top:18%">✦</span><span style="left:82%;top:24%">✧</span><span style="left:70%;top:70%">✦</span><span style="left:20%;top:72%">✧</span></div>
+  </section>
+
+  <!-- 7 · CUPCAKE -->
+  <section class="screen sunset" id="cupcake">
+    <p class="script">Make a wish ♥</p>
+    <button class="cup" id="cup" aria-label="Blow out the candle"><span class="flame">🔥</span>🧁</button>
+    <p class="hint" id="cupHint">Tap the cupcake to blow out the candle!</p>
+  </section>
+
+  <!-- 8 · BIG MESSAGE -->
+  <section class="screen hero" id="hbd">
+    <p class="script">Happy Birthday,<br>my love ♥</p>
+    <div class="frame photo"><img src="S3.jpeg" alt="" onerror="imgFix(this)"></div>
+    <p class="hint">Today is all about you.</p>
+  </section>
+
+  <!-- 9 · POLAROIDS -->
+  <section class="screen paper" id="polaroids">
+    <p class="title-tag">SOME OF MY FAVOURITES</p>
+    <div class="scatter">
+      <figure class="pol" style="--r:-6deg"><div class="photo"><img src="s4.jpeg" alt="" onerror="imgFix(this)"></div><figcaption>GULLU ♥</figcaption></figure>
+      <figure class="pol" style="--r:3deg"><div class="photo"><img src="S7.JPEG" alt="" onerror="imgFix(this)"></div><figcaption>MY FAV PHOTO</figcaption></figure>
+      <figure class="pol" style="--r:-2deg"><div class="photo"><img src="S6.JPEG" alt="" onerror="imgFix(this)"></div><figcaption>my fav smile</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10 · LETTER -->
+  <section class="screen paper" id="letter">
+    <article class="letter">
+      <b>Happieeeeeee Birthdayyyyy Gullluuuuuu,</b>
+      <p>Happy birthday Babu! I Love You So Much So So Muchhhhhhhhh, Babu you don't know how special you are.</p>
+      <p>Thank you for being my girlfrienddddd. i love you so you much jaaanu, babu you know mere liye 15 Dec bohotttt imp haiiiiiiiii bohot can't tell you aaj k din jaanu baghwan ne after birth jaan daala hai mere me i love you and i love baghwan zi bhii,</p>
+      <p>Gullu me har roz har min try karta rahunga aap pe impress krne kiyle i know aap meri girlfriend hoo still jaanu mera pyar apke liye badta jaara hai badhta jaara hai kabhi kam ni hoga me har roz try karunga har rozzz gullu i love you yaar sach me apki ankhen apka face apke nose apke lips apke cheeks fuck maan goddess only babu i don't know aap mujhse kaise pyar karre me still shock me hu ki ye meri girlfriend haiiiii wtf man how? when?,</p>
+      <p>babu i love you soo muchhhh i love everthing about you everthiing apke sab cheeze mtlb sab imp babu me apko kahi chordke ni jaunga and i will stay with you kuch bhi hoojane dooo kuch bhi babu come to me kuch bhi hoojaye</p>
+      <p class="sig">with love ♥</p>
+    </article>
+  </section>
+
+  <!-- 11 · OUR STORY -->
+  <section class="screen gingham" id="story">
+    <p class="q">OUR STORY SO FAR</p>
+    <div class="timeline">
+      <div class="step"><div class="photo"><img src="s9.jpeg" alt="" onerror="imgFix(this)"></div>FIRST PHOTO APKA<small></small></div>
+      <div class="step"><div class="photo"><img src="s8.jpeg" alt="" onerror="imgFix(this)"></div>Flower Jo Apne Diya Tha<small>3 JAN 2025</small></div>
+      <div class="step"><div class="photo"><img src="S7.jpeg" alt="" onerror="imgFix(this)"></div>The day I fell even harder for you<small></small></div>
+      <div class="step"><div class="photo"><img src="S10.jpeg" alt="" onerror="imgFix(this)"></div>TODAY<small>still obsessed</small></div>
+    </div>
+  </section>
+
+  <!-- 12 · PHOTO BOOTH STRIP -->
+  <section class="screen curtains" id="booth">
+    <p class="title-tag">PHOTO BOOTH</p>
+    <div class="strip">
+      <div class="photo"><img src="s11.jpeg" alt="" onerror="imgFix(this)"></div>
+      <div class="photo"><img src="s12.jpeg" alt="" onerror="imgFix(this)"></div>
+      <div class="photo"><img src="s13.jpeg" alt="" onerror="imgFix(this)"></div>
+      <div class="photo"><img src="s14.jpeg" alt="" onerror="imgFix(this)"></div>
+    </div>
+    <p class="hint">four frames, one favourite person</p>
+  </section>
+
+  <!-- 13 · REASONS -->
+  <section class="screen paper" id="reasons">
+    <p class="title-tag">TAP A CARD: REASONS I LOVE YOU</p>
+    <div class="cards">
+      <button class="flip"><span class="f">1</span><span class="b">I don't know, sach mein. 🥹</span></button>
+      <button class="flip"><span class="f">2</span><span class="b">I don't know why you're checking, babu.</span></button>
+      <button class="flip"><span class="f">3</span><span class="b">I don't know jaanu sach me.</span></button>
+      <button class="flip"><span class="f">4</span><span class="b">Koi specific thing nahi hai, babu. I just love you..</span></button>
+      <button class="flip"><span class="f">5</span><span class="b">Home feels like you.</span></button>
+      <button class="flip"><span class="f">6</span><span class="b">babu, sach mein I don't know… koi ek important cheez nahi hai, I just love you, bas.</span></button>
+    </div>
+  </section>
+
+  <!-- 14 · LOVE METER -->
+  <section class="screen sunset" id="meter">
+    <p class="title-tag">HOW MUCH DO I LOVE YOU?</p>
+    <div class="pct" id="pct">0%</div>
+    <div class="meter" id="meterBar"><i id="meterFill"></i></div>
+    <p class="verdict" id="meterTxt">Tap to find out.</p>
+    <button class="btn" id="meterBtn">TAP TO FILL ♥</button>
+  </section>
+
+  <!-- 15 · COUPONS -->
+  <section class="screen paper" id="coupons">
+    <p class="title-tag">MEMORY COUPONS</p>
+    <div class="coupons">
+      <div class="coupon" tabindex="0">🎬 ONE MOVIE NIGHT<br>(YOU PICK THE FILM)</div>
+      <div class="coupon" tabindex="0">🍰 FAV FOOD<br>(I’M PAYING)</div>
+      <div class="coupon" tabindex="0">📸 ONE PHOTO-BOOTH TRIP</div>
+      <div class="coupon" tabindex="0">🤗 ONE EXTRA-LONG HUG</div>
+    </div>
+    <p class="hint">Tap a coupon to redeem it.</p>
+  </section>
+
+  <!-- 16 · BALLOONS -->
+  <section class="screen sunset" id="balloons">
+    <p class="title-tag">POP A BALLOON</p>
+    <div class="pop-row">
+      <button class="pop" data-msg="Wish #1: may every day this year feel like today.">🎈</button>
+      <button class="pop" data-msg="Wish #2: more adventures, more naps, more us.">🎈</button>
+      <button class="pop" data-msg="Wish #3: everything you dream of finds you.">🎈</button>
+      <button class="pop" data-msg="Wish #4: you stay exactly this wonderful.">🎈</button>
+      <button class="pop" data-msg="Wish #5: a big hug is waiting for you ♥">🎈</button>
+    </div>
+    <p class="wish" id="wish">Pop a balloon to read a wish.</p>
+  </section>
+
+  <!-- 17 · SCRATCH CARD -->
+  <section class="screen paper" id="scratchSlide">
+    <p class="title-tag">SCRATCH TO REVEAL YOUR GIFT</p>
+    <div class="scratch" id="scratchBox">
+      <div class="prize">🎁 YOUR GIFT IS…<br>Jaanu apke gift on the way haii pless wait kuch dinn sorri</div>
+      <canvas id="sc"></canvas>
+    </div>
+    <p class="hint">Use your finger or mouse.</p>
+  </section>
+
+  <!-- 18 · PLAYLIST -->
+  <section class="screen curtains" id="playlist">
+    <p class="title-tag">A PLAYLIST FOR YOU :&gt;</p>
+    <div class="player">
+      <div class="vinyl"></div>
+      <div>
+        <button class="track on">▶ TERE MERA PYAR<small>OBV APNA KUMAR SANU</small></button>
+        <button class="track">▶ BHEKUDHI<small>DARSHAN RAVAL</small></button>
+        <button class="track">▶ VALAM<small>ARIJIT</small></button>
+        <button class="track">▶ DIL HI TOH HAI<small>ARIJIT</small></button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <!-- 19 · BUCKET LIST -->
+  <section class="screen gingham" id="bucket">
+    <p class="q">OUR NEXT-YEAR LIST</p>
+    <div class="todo">
+      <button>Take a trip somewhere new</button>
+      <button>Cook a whole dinner together</button>
+      <button>Watch the sunrise</button>
+      <button>Get matching something (cute!)</button>
+      <button>Do nothing together, all day</button>
+    </div>
+  </section>
+
+  <!-- 20 · FINALE -->
+  <section class="screen night" id="finale">
+    <p class="script">Happy Birthday,<br>meri jaan ♥</p>
+    <div class="phone big photo"><img src="s16.jpeg" alt="" onerror="imgFix(this)"></div>
+    <p class="hint">Thank you for being you. I love you.</p>
+    <div class="row"><button class="btn" id="confetti">CONFETTI!</button><button class="btn" data-go="cover">REPLAY</button></div>
+  </section>
+
+  <div class="navbar" id="navbar" hidden>
+    <button class="btn" id="back" aria-label="Previous slide">◀</button>
+    <span class="count" id="count">1 / 20</span>
+    <button class="btn" id="fwd" aria-label="Next slide">▶</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</main>
+
+<script>
+/* ============ photo helper: works even if the file name uses different capital letters or .jpg/.jpeg ============ */
+const EXTS = ['jpeg','jpg','png','webp','JPEG','JPG','PNG','WEBP'];
+function imgFix(img){
+  if (!img._tries){
+    const src = img.getAttribute('src'), m = src.match(/^(.*\/)?([^\/]+)\.([A-Za-z]+)$/);
+    if (!m){ img.remove(); return; }
+    const dir = m[1] || '', base = m[2];
+    img._tries = [];
+    [...new Set([base, base.toLowerCase(), base.toUpperCase()])].forEach(b => EXTS.forEach(e => img._tries.push(dir + b + '.' + e)));
+    img._tries = img._tries.filter(t => t !== src);
+  }
+  const next = img._tries.shift();
+  if (next) img.src = next; else img.remove();
+}
+
+/* ============ slides & navigation ============ */
+const $ = id => document.getElementById(id);
+const slides = [...document.querySelectorAll('.screen')];
+const navbar = $('navbar'), count = $('count'), progress = $('progress');
+const hooks = {};
+let idx = 0;
+
+function show(i){
+  idx = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+  slides[idx].scrollTop = 0;
+  count.textContent = (idx + 1) + ' / ' + slides.length;
+  progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+  navbar.hidden = idx === 0;
+  const h = hooks[slides[idx].id]; if (h) h();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-next]')) show(idx + 1);
+  const g = e.target.closest('[data-go]');
+  if (g) show(slides.findIndex(s => s.id === g.dataset.go));
+});
+$('back').onclick = () => show(idx - 1);
+$('fwd').onclick  = () => show(idx + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(idx + 1);
+  if (e.key === 'ArrowLeft' && idx > 0) show(idx - 1);
+});
+/* swipe left/right on phones */
+let sx = null, sy = null;
+$('stage').addEventListener('touchstart', e => {
+  if (e.target.closest('canvas')){ sx = null; return; }
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+}, {passive: true});
+$('stage').addEventListener('touchend', e => {
+  if (sx === null || idx === 0) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) show(dx < 0 ? idx + 1 : idx - 1);
+}, {passive: true});
+
+/* ============ background music ============ */
+const bgm = $('bgm'), soundBtn = $('sound');
+let synth = null, muted = false, started = false;
+
+function startSynth(){
+  if (synth) return;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const ctx = new AC();
+  const master = ctx.createGain(); master.gain.value = muted ? 0 : .18; master.connect(ctx.destination);
+  const N = {C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:466.16,H:523.25};
+  const tune = [['C',.75],['C',.25],['D',1],['C',1],['F',1],['E',2],
+                ['C',.75],['C',.25],['D',1],['C',1],['G',1],['F',2],
+                ['C',.75],['C',.25],['H',1],['A',1],['F',1],['E',1],['D',2],
+                ['B',.75],['B',.25],['A',1],['F',1],['G',1],['F',2.5]];
+  const beat = .55, total = tune.reduce((s, n) => s + n[1], 0) * beat + 1.5;
+  const play = () => {
+    let t = ctx.currentTime + .05;
+    tune.forEach(([n, d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = N[n];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .03);
+      g.gain.exponentialRampToValueAtTime(.001, t + d * beat);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + d * beat);
+      t += d * beat;
+    });
+  };
+  play(); synth = {ctx, master, loop: setInterval(play, total * 1000)};
+}
+function startMusic(){
+  if (started) return; started = true;
+  const p = bgm.play();
+  if (p && p.catch) p.catch(startSynth); else startSynth();
+}
+function setMuted(m){
+  muted = m; bgm.muted = m;
+  if (synth) synth.master.gain.value = m ? 0 : .18;
+  soundBtn.textContent = m ? '♪ OFF' : '♪ ON';
+}
+soundBtn.addEventListener('click', () => { startMusic(); setMuted(!muted); });
+$('start').addEventListener('click', startMusic);
+
+/* ============ confetti ============ */
+function burst(){
+  const bits = ['💜','🎀','✨','🌸','🎉','💗'], stage = $('stage');
+  for (let i = 0; i < 24; i++){
+    const s = document.createElement('span'); s.className = 'conf'; s.textContent = bits[i % bits.length];
+    s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * .5 + 's';
+    s.style.fontSize = (16 + Math.random() * 18) + 'px';
+    stage.appendChild(s); setTimeout(() => s.remove(), 2700);
+  }
+}
+$('confetti').addEventListener('click', burst);
+
+/* ============ countdown (auto-advances) ============ */
+let cdTimer;
+hooks.countdown = () => {
+  const cd = $('cd'); let n = 3; cd.textContent = n; clearTimeout(cdTimer);
+  const tick = () => {
+    if (slides[idx].id !== 'countdown') return;
+    n--;
+    if (n > 0){ cd.textContent = n; cdTimer = setTimeout(tick, 900); }
+    else { cd.textContent = '🎂'; cdTimer = setTimeout(() => { if (slides[idx].id === 'countdown') show(idx + 1); }, 900); }
+  };
+  cdTimer = setTimeout(tick, 900);
+};
+
+/* ============ cupcake ============ */
+const cup = $('cup');
+hooks.cupcake = () => { cup.classList.remove('out'); $('cupHint').textContent = 'Tap the cupcake to blow out the candle!'; };
+cup.addEventListener('click', () => {
+  if (cup.classList.contains('out')) return;
+  cup.classList.add('out'); burst();
+  $('cupHint').textContent = 'Wish made ♥ Tap ▶ for your surprises.';
+});
+
+/* ============ reasons ============ */
+document.querySelectorAll('.flip').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
+
+/* ============ love meter ============ */
+let lv = 0;
+const fill = $('meterFill'), pct = $('pct'), mTxt = $('meterTxt'), mBar = $('meterBar'), mBtn = $('meterBtn');
+hooks.meter = () => { lv = 0; fill.style.width = 0; pct.textContent = '0%'; mTxt.textContent = 'Tap to find out.'; mBar.classList.remove('over'); mBtn.disabled = false; };
+mBtn.addEventListener('click', () => {
+  lv = Math.min(100, lv + 9 + Math.random() * 8);
+  fill.style.width = lv + '%'; pct.textContent = Math.round(lv) + '%';
+  mTxt.textContent = lv < 35 ? 'Just warming up…' : lv < 70 ? 'Getting there…' : lv < 100 ? 'Almost full…' : '';
+  if (lv >= 100){
+    pct.textContent = '∞%'; mTxt.textContent = 'Off the charts. It never stops ♥';
+    mBar.classList.add('over'); mBtn.disabled = true; burst();
+  }
+});
+
+/* ============ coupons ============ */
+document.querySelectorAll('.coupon').forEach(c => {
+  const toggle = () => c.classList.toggle('used');
+  c.addEventListener('click', toggle);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+});
+
+/* ============ balloons ============ */
+const wish = $('wish');
+hooks.balloons = () => {
+  wish.textContent = 'Pop a balloon to read a wish.';
+  document.querySelectorAll('.pop').forEach(b => { b.disabled = false; b.textContent = '🎈'; });
+};
+document.querySelectorAll('.pop').forEach(b => b.addEventListener('click', () => {
+  wish.textContent = b.dataset.msg; b.textContent = '💥'; b.disabled = true; burst();
+}));
+
+/* ============ scratch card ============ */
+const sc = $('sc'), sctx = sc.getContext('2d');
+let scratching = false, moves = 0, revealed = false;
+hooks.scratchSlide = () => {
+  const box = $('scratchBox'); sc.width = box.clientWidth; sc.height = box.clientHeight;
+  const cs = getComputedStyle(document.documentElement);
+  const g = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+  g.addColorStop(0, cs.getPropertyValue('--pink').trim()); g.addColorStop(1, cs.getPropertyValue('--pink-d').trim());
+  sctx.globalCompositeOperation = 'source-over'; sctx.fillStyle = g; sctx.fillRect(0, 0, sc.width, sc.height);
+  sctx.fillStyle = '#fff'; sctx.font = '14px "Press Start 2P", monospace'; sctx.textAlign = 'center';
+  sctx.fillText('SCRATCH HERE ✨', sc.width / 2, sc.height / 2 + 6);
+  sc.style.opacity = 1; sc.style.pointerEvents = 'auto'; revealed = false;
+};
+function scratchAt(e){
+  const r = sc.getBoundingClientRect();
+  sctx.globalCompositeOperation = 'destination-out'; sctx.beginPath();
+  sctx.arc((e.clientX - r.left) * sc.width / r.width, (e.clientY - r.top) * sc.height / r.height, 22, 0, 7); sctx.fill();
+  if (++moves % 8) return;
+  const d = sctx.getImageData(0, 0, sc.width, sc.height).data; let clear = 0, total = 0;
+  for (let i = 3; i < d.length; i += 64){ total++; if (d[i] === 0) clear++; }
+  if (!revealed && clear / total > .45){ revealed = true; sc.style.opacity = 0; sc.style.pointerEvents = 'none'; burst(); }
+}
+sc.addEventListener('pointerdown', e => { scratching = true; sc.setPointerCapture(e.pointerId); scratchAt(e); });
+sc.addEventListener('pointermove', e => { if (scratching) scratchAt(e); });
+sc.addEventListener('pointerup', () => scratching = false);
+sc.addEventListener('pointercancel', () => scratching = false);
+
+/* ============ playlist (visual) ============ */
+const bar = $('bar'); let w = 0;
+setInterval(() => { w = (w + 1) % 101; bar.style.width = w + '%'; }, 120);
+document.querySelectorAll('.track').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.track').forEach(x => x.classList.remove('on')); t.classList.add('on'); w = 0;
+}));
+
+/* ============ bucket list ============ */
+document.querySelectorAll('.todo button').forEach(b => b.addEventListener('click', () => b.classList.toggle('done')));
+
+/* ============ finale ============ */
+hooks.finale = () => burst();
+
+show(0);
+</script>
+</body>
+</html>
